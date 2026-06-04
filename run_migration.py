@@ -7,17 +7,11 @@
 моделирования.
 """
 
-import numpy as np
-import sys
 import VGsim
 
 from russia_migration import *
 
-sys.path.insert(0, 'Your_path')
-
-
-csv_path = '/home/arina/projects/migrations/russia_migration/russian_regions.csv'
-region_data = load_region_data_from_csv(csv_path)
+region_data = load_region_data_from_csv()
 formulas = [
     {
         'name': 'gravity_power',

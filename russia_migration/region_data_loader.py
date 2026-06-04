@@ -1,7 +1,8 @@
+import os
 import numpy as np
 import pandas as pd
 
-def load_region_data_from_csv(csv_file):
+def load_region_data_from_csv():
     """
     Загружает данные по регионам из CSV файла. 
     
@@ -21,17 +22,13 @@ def load_region_data_from_csv(csv_file):
     по кратчайшему пути между двумя точками на сфере.
     Радиус Земли принимается равным 6371 км.
     
-    Parameters:
-    -----------
-    csv_file : str
-        Путь к CSV файлу с данными
-    
     Returns:
-    --------
     dict
         Словарь с данными по регионам
     """
-    df = pd.read_csv(csv_file)
+    module_dir = os.path.dirname(os.path.abspath(__file__))
+    csv_path = os.path.join(module_dir, 'russian_regions.csv')
+    df = pd.read_csv(csv_path)
     
     region_data = {
         'ids': df['region_id'].values,
